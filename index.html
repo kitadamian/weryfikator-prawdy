@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weryfikator Prawdy – Fact-Checking i Edukacja Antydezinformacyjna</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Pasek Nawigacji i Dostępności (WCAG) -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-4">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="bg-brand-600 text-white p-2.5 rounded-xl shadow-md group-hover:bg-brand-700 transition">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight block leading-none">Weryfikator<span class="text-brand-600 dark:text-brand-500">Prawdy</span></span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Fakty • Źródła • Edukacja</span>
+                    </div>
+                </a>
+
+                <!-- Nawigacja główna (Desktop) -->
+                <nav class="hidden md:flex items-center gap-6 font-medium text-sm">
+                    <a href="#weryfikator" class="hover:text-brand-600 dark:hover:text-brand-400 transition py-2">Sprawdź Informację</a>
+                    <a href="#porownywarka" class="hover:text-brand-600 dark:hover:text-brand-400 transition py-2">Porównywarka Źródeł</a>
+                    <a href="#edukacja" class="hover:text-brand-600 dark:hover:text-brand-400 transition py-2">Strefa Wiedzy</a>
+                    <a href="#zrodla" class="hover:text-brand-600 dark:hover:text-brand-400 transition py-2">Zaufane Instytucje</a>
+                </nav>
+
+                <!-- Narzędzia Dostępności (Dla Seniorów i wszystkich użytkowników) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Powiększanie czcionki -->
+                    <button id="fontSizeToggle" aria-label="Zmień rozmiar tekstu" title="Powiększ tekst (Ułatwienie dla seniorów)" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition border border-slate-200 dark:border-slate-700">
+                        <i data-lucide="type" class="w-4 h-4"></i>
+                        <span id="fontSizeLabel">A+</span>
+                    </button>
+
+                    <!-- Tryb Ciemny / Jasny -->
+                    <button id="themeToggle" aria-label="Przełącz tryb ciemny" title="Przełącz tryb jasny/ciemny" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition border border-slate-200 dark:border-slate-700">
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden text-amber-600"></i>
+                    </button>
+
+                    <!-- Menu Mobilne -->
+                    <button id="mobileMenuBtn" aria-label="Otwórz menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rozwijane Menu Mobilne -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                <a href="#weryfikator" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">🔍 Sprawdź Informację</a>
+                <a href="#porownywarka" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">⚖️ Porównywarka Źródeł</a>
+                <a href="#edukacja" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">🎓 Strefa Wiedzy (Dzieci / Dorośli / Seniorzy)</a>
+                <a href="#zrodla" class="block px-3 py-2.5 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">🏛️ Zaufane Instytucje</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sekcja Powitalna (Hero) -->
+    <section class="relative overflow-hidden py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-brand-50/80 to-slate-50 dark:from-slate-900 dark:to-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 font-semibold text-xs sm:text-sm mb-6 border border-brand-200 dark:border-brand-800">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Zero domysłów • Tylko zweryfikowane źródła publiczne i naukowe</span>
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-tight mb-6">
+                Nie daj się zmanipulować. Sprawdzaj fakty w <span class="text-brand-600 dark:text-brand-400">wiarygodnych źródłach</span>.
+            </h1>
+            
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Narzędzie stworzone z myślą o bezpieczeństwie cyfrowym dzieci, dorosłych oraz seniorów. Weryfikujemy popularne plotki, porównujemy przekazy medialne i uczymy, jak rozpoznawać fałszywe wiadomości (fake news).
+            </p>
+
+            <!-- Zasada rzetelności dziennikarskiej -->
+            <div class="max-w-3xl mx-auto bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 flex items-start sm:items-center gap-3 text-left">
+                <i data-lucide="info" class="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0"></i>
+                <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                    <strong>Zasada rzetelności:</strong> Nasza baza opiera się wyłącznie na oficjalnych komunikatach instytucji państwowych (NASK, Gov.pl, Policja), organizacji międzynarodowych (WHO) oraz certyfikowanych organizacji fact-checkingowych (Demagog, AFP Sprawdzam). <strong>Jeśli w naszej bazie brakuje zweryfikowanych danych na dany temat – informujemy o tym wprost i nigdy nie zmyślamy.</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- SEKCJA 1: WERYFIKATOR WIADOMOŚCI (FACT-CHECKER) -->
+        <section id="weryfikator" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                    <span class="bg-brand-600 text-white p-2 rounded-xl"><i data-lucide="search-check" class="w-6 h-6"></i></span>
+                    Weryfikator Aktualnych Wiadomości
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">
+                    Wpisz temat, słowo kluczowe (np. <em>"SMS paczka", "dodatek dla seniora", "szczepionki", "wybory", "pieniądze z ZUS"</em>) lub wybierz jeden z popularnych tematów poniżej.
+                </p>
+            </div>
+
+            <!-- Pole wyszukiwania -->
+            <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-200 dark:border-slate-800">
+                <form id="verifyForm" class="flex flex-col sm:flex-row gap-4">
+                    <div class="relative flex-grow">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Wpisz treść wiadomości, nagłówek lub temat do sprawdzenia..." 
+                            class="w-full pl-12 pr-4 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-base transition"
+                            required
+                        >
+                    </div>
+                    <button type="submit" class="px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-2xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                        <span>Zweryfikuj teraz</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </form>
+
+                <!-- Szybkie tagi / przykłady -->
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Często sprawdzane:</span>
+                    <button type="button" onclick="quickSearch('SMS dopłata do paczki')" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40 text-slate-700 dark:text-slate-300 transition border border-slate-200 dark:border-slate-700">
+                        📦 SMS o dopłacie do paczki
+                    </button>
+                    <button type="button" onclick="quickSearch('Nowe świadczenie 2000 zł ZUS')" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40 text-slate-700 dark:text-slate-300 transition border border-slate-200 dark:border-slate-700">
+                        👴 Rzekomy dodatek 2000 zł z ZUS
+                    </button>
+                    <button type="button" onclick="quickSearch('Aplikacja mObywatel bezpieczeństwo')" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40 text-slate-700 dark:text-slate-300 transition border border-slate-200 dark:border-slate-700">
+                        📱 Bezpieczeństwo mObywatel
+                    </button>
+                    <button type="button" onclick="quickSearch('Cudowny lek na stawy z internetu')" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40 text-slate-700 dark:text-slate-300 transition border border-slate-200 dark:border-slate-700">
+                        💊 Cudowny lek na stawy
+                    </button>
+                    <button type="button" onclick="quickSearch('Niezweryfikowana plotka lokalna')" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40 text-slate-700 dark:text-slate-300 transition border border-slate-200 dark:border-slate-700">
+                        ❓ Temat bez danych (Test)
+                    </button>
+                </div>
+
+                <!-- Kontener na wyniki weryfikacji -->
+                <div id="verificationResult" class="mt-8 hidden">
+                    <!-- Dynamicznie wypełniane przez JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 2: PORÓWNYWARKA PODOBNYCH ARTYKUŁÓW I NARRACJI -->
+        <section id="porownywarka" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                    <span class="bg-indigo-600 text-white p-2 rounded-xl"><i data-lucide="scale" class="w-6 h-6"></i></span>
+                    Porównywarka Podobnych Artykułów i Narracji
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">
+                    Zobacz na konkretnych przykładach, jak ten sam temat jest przedstawiany przez strony klikbajtowe/dezinformacyjne oraz przez rzetelne źródła oficjalne.
+                </p>
+            </div>
+
+            <!-- Wybór tematu do porównania -->
+            <div class="flex flex-wrap gap-3 mb-6" id="comparisonTabs">
+                <button onclick="selectComparison(0)" class="comp-tab active px-5 py-3 rounded-2xl font-semibold text-sm transition bg-indigo-600 text-white shadow-md">
+                    1. Emerytury i świadczenia (ZUS)
+                </button>
+                <button onclick="selectComparison(1)" class="comp-tab px-5 py-3 rounded-2xl font-semibold text-sm transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    2. Zdrowie i suplementy diety
+                </button>
+                <button onclick="selectComparison(2)" class="comp-tab px-5 py-3 rounded-2xl font-semibold text-sm transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    3. Cyberbezpieczeństwo i bankowość
+                </button>
+            </div>
+
+            <!-- Karta porównawcza (2 kolumny) -->
+            <div id="comparisonContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Wypełniane dynamicznie przez JS -->
+            </div>
+        </section>
+
+        <!-- SEKCJA 3: STREFA EDUKACYJNA DLA KAŻDEGO POKOLENIA -->
+        <section id="edukacja" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                    <span class="bg-emerald-600 text-white p-2 rounded-xl"><i data-lucide="graduation-cap" class="w-6 h-6"></i></span>
+                    Edukacja Antydezinformacyjna – Dla Każdego Wieku
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">
+                    Dezinformacja atakuje każdego, ale używa różnych metod w zależności od wieku odbiorcy. Wybierz swoją grupę wiekową, aby poznać najważniejsze zasady ochrony.
+                </p>
+            </div>
+
+            <!-- Zakładki grup wiekowych -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                <button onclick="selectAgeGroup('seniors')" id="btn-seniors" class="age-btn p-5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-left transition shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl">👴👵</span>
+                        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-emerald-600 text-white">Priorytet Ochrony</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Dla Seniorów</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Ochrona przed oszustwami na "wnuczka", fałszywymi lekami i klikbajtami.</p>
+                </button>
+
+                <button onclick="selectAgeGroup('adults')" id="btn-adults" class="age-btn p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-left transition hover:border-emerald-400">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl">👩‍💼👨‍💻</span>
+                        <span class="text-xs font-semibold uppercase px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Analiza</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Dla Dorosłych</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Bańki informacyjne, deepfake, manipulacje polityczne i finansowe.</p>
+                </button>
+
+                <button onclick="selectAgeGroup('kids')" id="btn-kids" class="age-btn p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-left transition hover:border-emerald-400">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl">🧒👧</span>
+                        <span class="text-xs font-semibold uppercase px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Start</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Dla Dzieci i Młodzieży</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Bezpieczeństwo w grach, na TikToku, YouTube oraz rozpoznawanie fotomontaży.</p>
+                </button>
+            </div>
+
+            <!-- Treść edukacyjna dla wybranej grupy -->
+            <div id="ageContent" class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md">
+                <!-- Wypełniane dynamicznie przez JS -->
+            </div>
+        </section>
+
+        <!-- SEKCJA 4: KATALOG OFICJALNYCH I ZWERYFIKOWANYCH ŹRÓDEŁ -->
+        <section id="zrodla" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-3">
+                    <span class="bg-slate-800 dark:bg-slate-700 text-white p-2 rounded-xl"><i data-lucide="landmark" class="w-6 h-6"></i></span>
+                    Oficjalne i Zweryfikowane Źródła Wiedzy
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">
+                    Zamiast ufać anonimowym wpisom w mediach społecznościowych, korzystaj bezpośrednio z poniższych instytucji.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Źródło 1 -->
+                <a href="https://demagog.org.pl" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">Fact-Checking</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-brand-500"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400">Stowarzyszenie Demagog</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Pierwsza w Polsce organizacja fact-checkingowa należąca do międzynarodowej sieci IFCN. Weryfikuje wypowiedzi polityków i fake newsy.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-brand-600 dark:text-brand-400">demagog.org.pl →</span>
+                </a>
+
+                <!-- Źródło 2 -->
+                <a href="https://cert.pl" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300">Cyberbezpieczeństwo</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-brand-500"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400">CERT Polska (NASK)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Państwowy zespół reagowania na incydenty komputerowe. Publikuje ostrzeżenia o fałszywych SMS-ach, oszustwach bankowych i atakach.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-brand-600 dark:text-brand-400">cert.pl (zgłoś SMS: 8080) →</span>
+                </a>
+
+                <!-- Źródło 3 -->
+                <a href="https://www.gov.pl" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Oficjalne Państwowe</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-brand-500"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400">Portal Rzeczypospolitej Polskiej</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Oficjalne komunikaty ministerstw, ZUS, NFZ oraz urzędów państwowych. Jedyne wiążące źródło o zmianach w prawie i świadczeniach.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-brand-600 dark:text-brand-400">gov.pl →</span>
+                </a>
+
+                <!-- Źródło 4 -->
+                <a href="https://sprawdzam.afp.com" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">Agencja Prasowa</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-brand-500"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400">AFP Sprawdzam</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Polskojęzyczny dział weryfikacji informacji międzynarodowej agencji prasowej Agence France-Presse.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-brand-600 dark:text-brand-400">sprawdzam.afp.com →</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- STOPKA Z INFORMACJAMI O AUTORZE -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="bg-brand-600 text-white p-2 rounded-lg">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-lg">Weryfikator Prawdy</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+                        Projekt edukacyjno-informacyjny wspierający odporność społeczną na dezinformację i manipulację w sieci. Dostosowany do potrzeb dzieci, dorosłych i seniorów.
+                    </p>
+                </div>
+
+                <!-- Informacje o autorze -->
+                <div class="md:text-right">
+                    <div class="inline-block text-left bg-slate-50 dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Autor i twórca projektu</p>
+                        <p class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="user-check" class="w-5 h-5 text-brand-600 dark:text-brand-400"></i>
+                            Damian Kita
+                        </p>
+                        <a href="https://linktr.ee/kitadamian" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition shadow-sm">
+                            <i data-lucide="link" class="w-4 h-4"></i>
+                            <span>https://linktr.ee/kitadamian</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 dark:border-slate-800 mt-8 pt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                <p>© 2026 Weryfikator Prawdy – Damian Kita. Wszelkie prezentowane analizy opierają się na oficjalnych źródłach publicznych. W przypadku braku danych system informuje o tym bezpośrednio.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIKA APLIKACJI (JAVASCRIPT) -->
+    <script>
+        // Inicjalizacja ikon Lucide
+        lucide.createIcons();
+
+        // 1. ZARZĄDZANIE TRYBEM CIEMNYM (DARK MODE)
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlEl = document.documentElement;
+
+        // Sprawdzenie zapisanych preferencji lub ustawień systemowych
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        } else {
+            htmlEl.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 2. UŁATWIENIA DOSTĘPNOŚCI: POWIĘKSZANIE CZCIONKI DLA SENIORÓW
+        const fontSizeToggle = document.getElementById('fontSizeToggle');
+        const fontSizeLabel = document.getElementById('fontSizeLabel');
+        let fontScale = 0; // 0: normalny (100%), 1: duży (112.5%), 2: bardzo duży (125%)
+
+        fontSizeToggle.addEventListener('click', () => {
+            fontScale = (fontScale + 1) % 3;
+            if (fontScale === 0) {
+                htmlEl.style.fontSize = '100%';
+                fontSizeLabel.textContent = 'A+';
+            } else if (fontScale === 1) {
+                htmlEl.style.fontSize = '112.5%';
+                fontSizeLabel.textContent = 'A++';
+            } else {
+                htmlEl.style.fontSize = '125%';
+                fontSizeLabel.textContent = 'A (Reset)';
+            }
+        });
+
+        // 3. MENU MOBILNE
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 4. BAZA ZWERYFIKOWANYCH FAKTÓW (OPARTA NA OFICJALNYCH ŹRÓDŁACH)
+        const verifiedDatabase = [
+            {
+                keywords: ['sms', 'paczka', 'dopłata', 'kurier', 'inpost', 'poczta', 'link'],
+                status: 'FAŁSZ / OSZUSTWO (SMISHING)',
+                statusColor: 'red',
+                claim: 'Otrzymałeś SMS z informacją o wstrzymaniu paczki i konieczności dopłaty np. 1,50 zł poprzez kliknięcie w link.',
+                explanation: 'Jest to klasyczny atak phishingowy (smishing). Firmy kurierskie oraz Poczta Polska NIGDY nie wysyłają linków do dopłat za paczkę za pośrednictwem wiadomości SMS. Kliknięcie prowadzi do fałszywej bramki płatności wykradającej dane logowania do banku.',
+                sources: [
+                    { name: 'CERT Polska (NASK) – Ostrzeżenia', url: 'https://cert.pl' },
+                    { name: 'Policja.pl – Cyberprzestępczość', url: 'https://policja.pl' }
+                ],
+                advice: 'Nie klikaj w link! Prześlij podejrzany SMS bezpłatnie na numer 8080 (oficjalny numer CERT Polska), a następnie usuń wiadomość.'
+            },
+            {
+                keywords: ['zus', 'dodatek', '2000', 'świadczenie', 'emerytura', 'senior', 'pieniądze'],
+                status: 'MANIPULACJA / CLICKBAIT',
+                statusColor: 'amber',
+                claim: 'Sensacyjne nagłówki w internecie obiecujące "nowe 2000 zł dla każdego seniora od przyszłego miesiąca".',
+                explanation: 'Wiele portali stosuje tzw. clickbait (pułapki na kliknięcia), sugerując nowe, powszechne wypłaty z ZUS. W rzeczywistości artykuły te opisują istniejące od dawna świadczenia (np. świadczenie wspierające lub 500+ dla osób niesamodzielnych), które wymagają spełnienia ścisłych kryteriów zdrowotnych i orzeczniczych.',
+                sources: [
+                    { name: 'Zakład Ubezpieczeń Społecznych (ZUS.pl)', url: 'https://www.zus.pl' },
+                    { name: 'Portal Rządowy Gov.pl', url: 'https://www.gov.pl' }
+                ],
+                advice: 'Zawsze weryfikuj informacje o wypłatach bezpośrednio na stronie zus.pl lub dzwoniąc na oficjalną infolinię ZUS (22 560 16 00).'
+            },
+            {
+                keywords: ['mobywatel', 'aplikacja', 'dowód', 'bezpieczeństwo', 'dane'],
+                status: 'PRAWDA (ZWERYFIKOWANO)',
+                statusColor: 'emerald',
+                claim: 'mDowód w oficjalnej aplikacji mObywatel jest pełnoprawnym dokumentem tożsamości na terenie Polski.',
+                explanation: 'Zgodnie z ustawą o aplikacji mObywatel, mDowód ma taką samą moc prawną jak tradycyjny plastikowy dowód osobisty na terenie całego kraju (w urzędach, bankach, u notariusza, w pociągach). Nie zastępuje jednak paszportu ani dowodu podczas przekraczania granicy państwowej.',
+                sources: [
+                    { name: 'Oficjalny serwis mObywatel (Gov.pl)', url: 'https://www.gov.pl/web/mobywatel' },
+                    { name: 'Ministerstwo Cyfryzacji', url: 'https://www.gov.pl/web/cyfryzacja' }
+                ],
+                advice: 'Pobieraj aplikację mObywatel wyłącznie z oficjalnych sklepów Google Play lub Apple App Store.'
+            },
+            {
+                keywords: ['lek', 'stawy', 'cudowny', 'zdrowie', 'lekarz', 'reklama', 'wzrok'],
+                status: 'FAŁSZ / NIEBEZPIECZNE OSZUSTWO',
+                statusColor: 'red',
+                claim: 'Reklamy w internecie obiecujące "całkowite wyleczenie stawów lub wzroku w 7 dni" z wykorzystaniem wizerunku znanych lekarzy.',
+                explanation: 'Oszuści masowo wykorzystują sztuczną inteligencję (deepfake) oraz kradną wizerunki znanych polskich profesorów medycyny i dziennikarzy, aby reklamować niesprawdzone suplementy diety. Żaden oficjalny lek nie jest sprzedawany przez podejrzane formularze z "licznikiem promocji".',
+                sources: [
+                    { name: 'Główny Inspektorat Sanitarny (GIS)', url: 'https://www.gov.pl/web/gis' },
+                    { name: 'Naczelna Izba Lekarska (NIL)', url: 'https://nil.org.pl' }
+                ],
+                advice: 'Nigdy nie kupuj leków ani suplementów z reklam na Facebooku czy stronach z artykułami sponsorowanymi. Skonsultuj się z lekarzem rodzinnym lub farmaceutą.'
+            }
+        ];
+
+        // Obsługa formularza weryfikacji
+        const verifyForm = document.getElementById('verifyForm');
+        const searchInput = document.getElementById('searchInput');
+        const verificationResult = document.getElementById('verificationResult');
+
+        function quickSearch(query) {
+            searchInput.value = query;
+            performVerification(query);
+        }
+
+        verifyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = searchInput.value.trim();
+            if (query) {
+                performVerification(query);
+            }
+        });
+
+        function performVerification(query) {
+            const lowerQuery = query.toLowerCase();
+            verificationResult.classList.remove('hidden');
+
+            // Szukanie dopasowania w bazie zweryfikowanych faktów
+            const match = verifiedDatabase.find(item => 
+                item.keywords.some(kw => lowerQuery.includes(kw))
+            );
+
+            if (match) {
+                const colorMap = {
+                    red: {
+                        bg: 'bg-red-50 dark:bg-red-950/30',
+                        border: 'border-red-300 dark:border-red-800',
+                        badge: 'bg-red-600 text-white',
+                        icon: 'alert-octagon',
+                        iconColor: 'text-red-600 dark:text-red-400'
+                    },
+                    amber: {
+                        bg: 'bg-amber-50 dark:bg-amber-950/30',
+                        border: 'border-amber-300 dark:border-amber-800',
+                        badge: 'bg-amber-600 text-white',
+                        icon: 'alert-triangle',
+                        iconColor: 'text-amber-600 dark:text-amber-400'
+                    },
+                    emerald: {
+                        bg: 'bg-emerald-50 dark:bg-emerald-950/30',
+                        border: 'border-emerald-300 dark:border-emerald-800',
+                        badge: 'bg-emerald-600 text-white',
+                        icon: 'check-circle-2',
+                        iconColor: 'text-emerald-600 dark:text-emerald-400'
+                    }
+                };
+
+                const style = colorMap[match.statusColor];
+
+                verificationResult.innerHTML = `
+                    <div class="p-6 sm:p-8 rounded-2xl ${style.bg} border-2 ${style.border} transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide ${style.badge}">
+                                <i data-lucide="${style.icon}" class="w-4 h-4"></i>
+                                WERDYKT: ${match.status}
+                            </span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Zweryfikowano na podstawie oficjalnych komunikatów</span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-3">
+                            Analizowane twierdzenie: „${match.claim}”
+                        </h3>
+
+                        <p class="text-slate-700 dark:text-slate-200 leading-relaxed mb-5 text-base">
+                            ${match.explanation}
+                        </p>
+
+                        <div class="bg-white/80 dark:bg-slate-900/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 mb-5">
+                            <p class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2 mb-1">
+                                <i data-lucide="shield-alert" class="w-4 h-4 ${style.iconColor}"></i>
+                                Co powinieneś zrobić?
+                            </p>
+                            <p class="text-sm text-slate-700 dark:text-slate-300">${match.advice}</p>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">Oficjalne źródła potwierdzające:</span>
+                            <div class="flex flex-wrap gap-2">
+                                ${match.sources.map(src => `
+                                    <a href="${src.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                        ${src.name}
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // ZASADA: JEŚLI BRAKUJE DANYCH, NAPISZ O TYM WPROST I NIE ZMYŚLAJ
+                verificationResult.innerHTML = `
+                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border-2 border-slate-300 dark:border-slate-700">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                                <i data-lucide="help-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Status weryfikacji</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Brak wystarczających danych w bazie</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
+                            <strong>Informujemy wprost:</strong> Dla zapytania <em>„${escapeHTML(query)}”</em> nie posiadamy w tej chwili oficjalnego komunikatu ani zweryfikowanego raportu w naszej lokalnej bazie. Zgodnie z naszą polityką rzetelności dziennikarskiej <strong>nie generujemy domysłów ani niepotwierdzonych odpowiedzi</strong>.
+                        </p>
+
+                        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <p class="text-sm font-bold mb-2">Jak możesz samodzielnie sprawdzić ten temat w 30 sekund?</p>
+                            <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2 list-disc list-inside">
+                                <li>Sprawdź wyszukiwarkę faktów na stronie <strong>Demagog.org.pl</strong> lub <strong>AFP Sprawdzam</strong>.</li>
+                                <li>Jeśli informacja dotyczy prawa, podatków lub świadczeń – wpisz hasło z dopiskiem <strong>site:gov.pl</strong> w wyszukiwarce.</li>
+                                <li>Uważaj na wiadomości wywołujące silny strach, złość lub obiecujące szybki zysk.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        // Prosta funkcja zabezpieczająca przed XSS przy wyświetlaniu zapytania użytkownika
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // 5. PORÓWNYWARKA PODOBNYCH ARTYKUŁÓW I NARRACJI
+        const comparisonsData = [
+            {
+                fake: {
+                    sourceType: 'Portal klikbajtowy / Anonimowy post w sieci',
+                    headline: '„PILNE! Rząd zabierze pieniądze seniorom?! ZUS wydał szokujący komunikat, sprawdź czy stracisz świadczenie!”',
+                    traits: [
+                        'Słowa wywołujące panikę: „PILNE!”, „SZOK!”, „ZABIORĄ!”.',
+                        'Brak podania konkretnego numeru ustawy lub linku do źródła.',
+                        'Zmuszanie do kliknięcia w kolejne podstrony pełne reklam.'
+                    ],
+                    verdict: 'Manipulacja emocjami w celu zdobycia wyświetleń reklam.'
+                },
+                real: {
+                    sourceType: 'Oficjalny komunikat ZUS.pl / Serwis Gov.pl',
+                    headline: '„Informacja w sprawie waloryzacji świadczeń emerytalno-rentowych oraz terminów wypłat w bieżącym roku.”',
+                    traits: [
+                        'Spokojny, urzędowy i precyzyjny język pozbawiony sensacji.',
+                        'Podane konkretne podstawy prawne, daty i kwoty brutto/netto.',
+                        'Wskazany bezpłatny kontakt do doradców w placówkach ZUS.'
+                    ],
+                    verdict: 'Rzetelna informacja oparta na obowiązującym prawie.'
+                }
+            },
+            {
+                fake: {
+                    sourceType: 'Reklama udająca wywiad medyczny w mediach społecznościowych',
+                    headline: '„Polski profesor odkrył metodę na oczyszczenie żył w 3 dni! Farmaceuci wściekli, bo apteki stracą miliony!”',
+                    traits: [
+                        'Teoria spiskowa („ukrywana prawda przed ludźmi”).',
+                        'Sfałszowany wizerunek lekarza (często wygenerowany przez AI).',
+                        'Brak rejestracji produktu jako leku w Urzędzie Rejestracji Produktów Leczniczych.'
+                    ],
+                    verdict: 'Groźne oszustwo zagrażające zdrowiu i portfelowi.'
+                },
+                real: {
+                    sourceType: 'Narodowy Fundusz Zdrowia (NFZ) / Światowa Organizacja Zdrowia (WHO)',
+                    headline: '„Profilaktyka chorób układu krążenia – zalecenia dietetyczne, aktywność fizyczna i badania okresowe.”',
+                    traits: [
+                        'Oparcie na wieloletnich badaniach klinicznych i naukowych.',
+                        'Podkreślenie roli konsultacji z lekarzem prowadzącym.',
+                        'Brak obietnic „cudownego” i natychmiastowego uzdrowienia.'
+                    ],
+                    verdict: 'Wiedza medyczna potwierdzona naukowo.'
+                }
+            },
+            {
+                fake: {
+                    sourceType: 'Fałszywa strona przypominająca portal informacyjny',
+                    headline: '„Twój bank zablokuje Ci konto do północy! Zaloguj się natychmiast tutaj, aby potwierdzić swoje dane!”',
+                    traits: [
+                        'Presja czasu („natychmiast”, „do północy”, „ostatnia szansa”).',
+                        'Podejrzany adres strony internetowej (np. bank-logowanie24.xyz zamiast oficjalnej domeny).',
+                        'Prośba o podanie pełnego hasła, numeru PESEL i kodu BLIK.'
+                    ],
+                    verdict: 'Próba kradzieży oszczędności życia (phishing).'
+                },
+                real: {
+                    sourceType: 'CERT Polska / Związek Banków Polskich',
+                    headline: '„Komunikat bezpieczeństwa: Bank nigdy nie prosi o podanie haseł ani instalację dodatkowych aplikacji przez link w SMS-ie.”',
+                    traits: [
+                        'Jasne zasady bezpieczeństwa potwierdzone przez wszystkie banki w Polsce.',
+                        'Zachęta do samodzielnego wpisania adresu banku w przeglądarce.',
+                        'Wskazanie oficjalnego numeru alarmowego banku na odwrocie karty płatniczej.'
+                    ],
+                    verdict: 'Zweryfikowana procedura bezpieczeństwa finansowego.'
+                }
+            }
+        ];
+
+        const comparisonContainer = document.getElementById('comparisonContainer');
+        const compTabs = document.querySelectorAll('.comp-tab');
+
+        function selectComparison(index) {
+            // Aktualizacja aktywnego przycisku
+            compTabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.className = 'comp-tab active px-5 py-3 rounded-2xl font-semibold text-sm transition bg-indigo-600 text-white shadow-md';
+                } else {
+                    tab.className = 'comp-tab px-5 py-3 rounded-2xl font-semibold text-sm transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
+                }
+            });
+
+            const data = comparisonsData[index];
+
+            comparisonContainer.innerHTML = `
+                <!-- Lewa kolumna: Przekaz zmanipulowany -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-red-50/70 dark:bg-red-950/20 border-2 border-red-200 dark:border-red-900/60 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 text-red-700 dark:text-red-400 font-bold text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="x-circle" class="w-5 h-5"></i>
+                            <span>Wersja zmanipulowana / Fake News</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Źródło: ${data.fake.sourceType}</p>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-4 italic">
+                            ${data.fake.headline}
+                        </h3>
+                        <p class="text-xs font-bold uppercase text-red-800 dark:text-red-300 mb-2">Cechy ostrzegawcze (Red Flags):</p>
+                        <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-6">
+                            ${data.fake.traits.map(t => `<li class="flex items-start gap-2"><span class="text-red-500 font-bold">•</span> <span>${t}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-red-100 dark:bg-red-900/40 text-red-900 dark:text-red-200 text-xs sm:text-sm font-semibold">
+                        Wniosek: ${data.fake.verdict}
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: Przekaz rzetelny -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-emerald-50/70 dark:bg-emerald-950/20 border-2 border-emerald-200 dark:border-emerald-900/60 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider mb-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            <span>Wersja zweryfikowana / Oficjalna</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Źródło: ${data.real.sourceType}</p>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-4">
+                            ${data.real.headline}
+                        </h3>
+                        <p class="text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300 mb-2">Cechy rzetelnego przekazu:</p>
+                        <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-6">
+                            ${data.real.traits.map(t => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span>${t}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-semibold">
+                        Wniosek: ${data.real.verdict}
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Inicjalizacja pierwszego porównania
+        selectComparison(0);
+
+        // 6. STREFA EDUKACYJNA DLA GRUP WIEKOWYCH
+        const ageGroupsData = {
+            seniors: {
+                title: 'Poradnik Bezpieczeństwa dla Seniorów – 4 Złote Zasady',
+                subtitle: 'Oszuści najczęściej wykorzystują zaufanie, troskę o bliskich oraz obawy o zdrowie. Oto jak skutecznie się bronić:',
+                tips: [
+                    {
+                        icon: 'phone-off',
+                        title: 'Zasada ograniczonego zaufania przez telefon',
+                        desc: 'Jeśli dzwoni ktoś podający się za wnuczka, policjanta lub pracownika banku i prosi o pieniądze lub kody BLIK – natychmiast się rozłącz. Odczekaj 30 sekund i samodzielnie zadzwoń do bliskiej osoby.'
+                    },
+                    {
+                        icon: 'heart-pulse',
+                        title: 'Nie wierz w „cudowne” reklamy w internecie',
+                        desc: 'Żaden prawdziwy lekarz nie reklamuje w internecie maści leczących wszystkie choroby w kilka dni. Jeśli widzisz twarz znanego lekarza w reklamie – to fotomontaż stworzony przez przestępców.'
+                    },
+                    {
+                        icon: 'message-square-warning',
+                        title: 'Nie klikaj w linki z wiadomości SMS',
+                        desc: 'Wiadomości o dopłacie do prądu, gazu czy paczki to pułapka. Prawdziwe rachunki przychodzą tradycyjną drogą lub przez Twoje indywidualne konto klienta.'
+                    },
+                    {
+                        icon: 'users',
+                        title: 'Rozmawiaj z rodziną przed podjęciem decyzji',
+                        desc: 'Zanim wpłacisz jakiekolwiek pieniądze lub podpiszesz umowę przez internet, skonsultuj to z dziećmi, wnukami lub zaufanym sąsiadem. Presja czasu to zawsze znak oszustwa.'
+                    }
+                ]
+            },
+            adults: {
+                title: 'Higiena Cyfrowa dla Dorosłych – Jak nie wpaść w bańkę informacyjną?',
+                subtitle: 'Algorytmy mediów społecznościowych promują treści wywołujące gniew i polaryzację. Bądź świadomym odbiorcą:',
+                tips: [
+                    {
+                        icon: 'layers',
+                        title: 'Weryfikuj informacje w minimum 2 niezależnych źródłach',
+                        desc: 'Zanim udostępnisz sensacyjny artykuł na swoim profilu, sprawdź, czy informację potwierdzają renomowane agencje prasowe (PAP, Reuters, AFP) lub instytucje państwowe.'
+                    },
+                    {
+                        icon: 'eye',
+                        title: 'Rozpoznawaj treści generowane przez AI (Deepfake)',
+                        desc: 'Zwracaj uwagę na nienaturalną mimikę, brak mrugania, zniekształcone dłonie na zdjęciach oraz brak źródła nagrania wideo. Technologia pozwala dziś podrobić głos i obraz każdego człowieka.'
+                    },
+                    {
+                        icon: 'calendar',
+                        title: 'Sprawdzaj datę publikacji artykułu',
+                        desc: 'Częstą techniką dezinformacji jest odświeżanie starych artykułów lub nagrań sprzed kilku lat i przedstawianie ich jako wydarzeń z dzisiaj.'
+                    },
+                    {
+                        icon: 'trending-up',
+                        title: 'Uważaj na fałszywe inwestycje („Szybki zysk”)',
+                        desc: 'Reklamy obiecujące gwarantowany zysk z inwestycji w akcje spółek skarbu państwa (np. Orlen, KGHM) to oszustwa nadzorowane przez KNF na liście ostrzeżeń publicznych.'
+                    }
+                ]
+            },
+            kids: {
+                title: 'Akademia Młodego Detektywa Sieci – Dla Dzieci i Młodzieży',
+                subtitle: 'Internet, TikTok i gry to świetna zabawa, ale nie wszystko, co tam widzisz, jest prawdziwe!',
+                tips: [
+                    {
+                        icon: 'sparkles',
+                        title: 'Filtry i fotomontaże zmieniają rzeczywistość',
+                        desc: 'To, co widzisz na zdjęciach influencerów, często jest poprawione programami graficznymi. Nie porównuj swojego prawdziwego życia do wyreżyserowanych filmików w sieci.'
+                    },
+                    {
+                        icon: 'gamepad-2',
+                        title: 'Darmowe skiny i waluta w grach to pułapka',
+                        desc: 'Jeśli ktoś w grze lub na czacie obiecuje Ci darmowe V-dolce, Robuxy lub skiny w zamian za podanie hasła do konta – to złodziej. Nigdy nikomu nie podawaj swoich haseł!'
+                    },
+                    {
+                        icon: 'share-2',
+                        title: 'Nie podawaj dalej plotek i łańcuszków',
+                        desc: 'Wiadomości typu „Wyślij to do 10 osób, bo inaczej stanie się coś złego” to zwykłe łańcuszki wymyślone dla żartu lub wyłudzenia danych. Możesz je bezpiecznie skasować.'
+                    },
+                    {
+                        icon: 'message-circle-question',
+                        title: 'Gdy coś Cię zaniepokoi – zapytaj dorosłego',
+                        desc: 'Jeśli zobaczysz w sieci coś strasznego, dziwnego lub ktoś obcy do Ciebie pisze – zawsze pokaż to rodzicom lub nauczycielowi. Nigdy nie zostaniesz za to ukarany!'
+                    }
+                ]
+            }
+        };
+
+        const ageContent = document.getElementById('ageContent');
+        const ageBtns = document.querySelectorAll('.age-btn');
+
+        function selectAgeGroup(groupKey) {
+            // Reset stylów przycisków
+            ageBtns.forEach(btn => {
+                btn.className = 'age-btn p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-left transition hover:border-emerald-400';
+            });
+
+            // Aktywacja wybranego przycisku
+            const activeBtn = document.getElementById(`btn-${groupKey}`);
+            activeBtn.className = 'age-btn p-5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-left transition shadow-sm';
+
+            const group = ageGroupsData[groupKey];
+
+            ageContent.innerHTML = `
+                <div class="mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${group.title}</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm sm:text-base">${group.subtitle}</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${group.tips.map(tip => `
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex items-start gap-4">
+                            <div class="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 shrink-0">
+                                <i data-lucide="${tip.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1.5">${tip.title}</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${tip.desc}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Domyślnie wyświetl poradnik dla seniorów (zgodnie z priorytetem w zapytaniu)
+        selectAgeGroup('seniors');
+    </script>
+</body>
+</html>
